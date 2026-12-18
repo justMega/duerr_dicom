@@ -6,8 +6,11 @@ __pycache__/
 .venv/
 converted.txt
 Downloads.7z
+duerr_dicom.7z
 in/
 metadata/
+app.log
+app.old.log
 
 # Added by cargo
 

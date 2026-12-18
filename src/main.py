@@ -27,10 +27,10 @@ with open(f"./{converted_name}", "r+") as f:
         if not file.endswith(".XTF"):
             continue
         name = file[:-4]
-        print(name)
         if name + ".im0" not in files:
             continue
         if name not in converted_files:
+            print("converting", name)
             meta_data = get_meta_data(search_path, name)
             dt = get_datetime(meta_data)
             cutoff_dt = datetime.datetime(2024, 1, 1)
@@ -59,9 +59,10 @@ with open(f"./{converted_name}", "r+") as f:
                 names2data[pat_name] = []
             names2data[pat_name].append([timestamp, study_instanceUID])
 
-exit()
 for file in os.listdir(out_path):
     print("sending", file)
     success = dicom_send(**settings["pacs"], dicom_file=f"{out_path}/{file}")
+    if not success:
+        print("  NOT SENT, will retry next run:", file)
     if success:
         os.remove(f"{out_path}/{file}")
